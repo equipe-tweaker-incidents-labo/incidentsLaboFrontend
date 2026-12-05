@@ -1,9 +1,9 @@
-# Pipeline du frontend : lint + tests + couverture + build → SonarCloud
+# Pipeline du frontend : lint + tests + couverture + build → SonarCloud → image Docker (Trivy) → GHCR → Release
 #
 # Déclencheurs :
 #   - pull_request vers develop/main : build + tests + Sonar (vérification obligatoire avant fusion)
-#   - push sur develop/main          : idem 
-#   - push d'un tag vX.Y.Z           : idem
+#   - push sur develop/main          : idem + image Docker publiée (tags « develop » / « main » + sha)
+#   - push d'un tag vX.Y.Z           : idem + image vX.Y.Z / X.Y.Z / latest + Release GitHub
 #
 # Secrets/variables à configurer (Settings → Secrets and variables → Actions) :
 #   - secret   SONAR_TOKEN          : jeton SonarCloud (si absent, l'étape Sonar est sautée)
@@ -79,3 +79,96 @@ jobs:
           args: >
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
             -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+  docker:
+    name: Image Docker (Trivy + GHCR)
+    needs: build-test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.nom.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Nom de l'image (GHCR exige des minuscules)
+        id: nom
+        run: |
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Tags de l'image
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=ref,event=tag
+            type=semver,pattern={{version}}
+            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
+            type=ref,event=branch
+            type=sha,prefix=sha-
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Connexion à GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construire l'image (sans la pousser)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Scan de vulnérabilités (Trivy)
+        # Bloque la publication si une vulnérabilité CRITIQUE avec correctif disponible est trouvée.
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest
+          image --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress
+          "${IMAGE}:sha-${GITHUB_SHA::7}"
+
+      - name: Pousser l'image sur GHCR
+        run: docker push --all-tags "$IMAGE"
+
+      # Rendre le package public : à faire UNE seule fois (la visibilité est conservée ensuite).
+      # Le plus simple : github.com/orgs/<org>/packages → incidents-labo-frontend → Package settings
+      # → Change visibility → Public. Pour l'automatiser, utilisez la commande de la section GHCR
+      # du plan de match du cours avec le secret d'organisation PACKAGES_ADMIN_TOKEN.
+  release:
+    name: Release GitHub
+    needs: docker
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extraire les notes de version du CHANGELOG
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" { dedans = 1; next }
+            /^## \[/ && dedans { exit }
+            dedans { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::Aucune section ## [$VERSION] dans CHANGELOG.md"
+            exit 1
+          fi
+          printf '\n---\nImage Docker : `%s:%s`\n' "${{ needs.docker.outputs.image }}" "$GITHUB_REF_NAME" >> notes.md
+
+      - name: Créer la Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body_path: notes.md
