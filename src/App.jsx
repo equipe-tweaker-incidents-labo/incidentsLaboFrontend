@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
-import BarreLatérale from './components/BarreLatérale';
+import BarreLatérale from './components/BarreLaterale';
 import ListeLocaux from './pages/ListeLocaux';
 import ListePostes from './pages/ListePostes';
 import ListeIncidents from './pages/ListeIncidents';
