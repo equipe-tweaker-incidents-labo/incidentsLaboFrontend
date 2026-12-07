@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
-import BarreNavigation from './components/BarreNavigation';
+import BarreLatérale from './components/BarreLatérale';
 import ListeLocaux from './pages/ListeLocaux';
 import ListePostes from './pages/ListePostes';
 import ListeIncidents from './pages/ListeIncidents';
@@ -9,7 +9,7 @@ import DetailIncident from './pages/DetailIncident';
 export default function App() {
   return (
     <div className="application">
-      <BarreNavigation />
+      <BarreLatérale />
       <main className="contenu-principal">
         <Routes>
           <Route path="/" element={<ListeLocaux />} />
