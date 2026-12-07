@@ -1,0 +1,81 @@
+# Pipeline du frontend : lint + tests + couverture + build → SonarCloud
+#
+# Déclencheurs :
+#   - pull_request vers develop/main : build + tests + Sonar (vérification obligatoire avant fusion)
+#   - push sur develop/main          : idem 
+#   - push d'un tag vX.Y.Z           : idem
+#
+# Secrets/variables à configurer (Settings → Secrets and variables → Actions) :
+#   - secret   SONAR_TOKEN          : jeton SonarCloud (si absent, l'étape Sonar est sautée)
+#   - variable SONAR_ORGANIZATION   : clé de l'organisation SonarCloud
+#   - variable SONAR_PROJECT_KEY    : clé du projet SonarCloud (ex. equipe-07_incidents-labo-frontend)
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ['v*.*.*']
+  pull_request:
+    branches: [main, develop]
+
+# Annule l'exécution précédente sur la même branche : économise les minutes GitHub Actions.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build, tests et analyse
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historique complet : requis par SonarCloud
+
+      - name: Installer Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm # cache npm : installations plus rapides, moins de minutes consommées
+
+      - name: Vérifier que la version de package.json correspond au tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          VERSION_PKG=$(node -p "require('./package.json').version")
+          if [ "v$VERSION_PKG" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::package.json est en $VERSION_PKG mais le tag est $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Analyse statique (oxlint)
+        run: npm run lint
+
+      - name: Tests et couverture
+        run: npm run test:couverture
+
+      - name: Build de production
+        run: npm run build
+
+      - name: Publier le rapport de couverture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture-frontend
+          path: coverage/
+          retention-days: 7
+
+      - name: Analyse SonarCloud
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@v5
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
