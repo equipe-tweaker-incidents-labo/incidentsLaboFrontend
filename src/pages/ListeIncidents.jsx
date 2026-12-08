@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
+import BarreNavigation from '../components/BarreNavigation';
 
 export default function ListeIncidents() {
   const [incidents, setIncidents] = useState(null);
@@ -30,11 +31,9 @@ export default function ListeIncidents() {
 
   return (
     <section>
+      <BarreNavigation />
       <div className="entete-page">
         <h1>Incidents</h1>
-        <Link className="bouton bouton--principal" to="/incidents/nouveau">
-          + Signaler un incident
-        </Link>
       </div>
 
       <div className="barre-filtres">

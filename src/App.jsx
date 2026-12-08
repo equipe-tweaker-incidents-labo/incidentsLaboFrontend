@@ -5,9 +5,11 @@ import ListePostes from './pages/ListePostes';
 import ListeIncidents from './pages/ListeIncidents';
 import CreerIncident from './pages/CreerIncident';
 import DetailIncident from './pages/DetailIncident';
+import BarreNavifation from './components/BarreNavigation';
 
 export default function App() {
   return (
+    
     <div className="application">
       <BarreLatérale />
       <main className="contenu-principal">
