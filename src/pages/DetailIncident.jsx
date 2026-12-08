@@ -4,7 +4,6 @@ import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
 import BarreNavigation from '../components/BarreNavigation';
-import EnTetePage from '../components/EntetePage';
 import ParcoursStatut from '../components/ParcoursStatut';
 import './DetailIncident.css';
 

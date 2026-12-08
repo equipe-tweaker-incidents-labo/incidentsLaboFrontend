@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur, EtatVide } from '../components/EtatsAffichage';
 import BarreNavigation from '../components/BarreNavigation';
-import EnTetePage from '../components/EntetePage';
 import './ListeLocaux.css';
 
 export default function ListeLocaux() {

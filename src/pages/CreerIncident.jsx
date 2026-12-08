@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { MessageErreur } from '../components/EtatsAffichage';
 import BarreNavigation from '../components/BarreNavigation';
-import EnTetePage from '../components/EntetePage';
 import './CreerIncident.css';
 
 export default function CreerIncident() {
