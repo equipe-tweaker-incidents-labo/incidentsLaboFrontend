@@ -1,0 +1,270 @@
+
+.page--detail-incident {
+  min-height: 100vh;
+  background: #f4f7f6;
+  color: #193238;
+}
+
+.page--detail-incident .page__principal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 48px 50px;
+}
+
+.page--detail-incident .entete-page {
+  margin: 20px 0 27px;
+}
+
+.page--detail-incident .entete-page h1 {
+  color: #193238;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.page--detail-incident .entete-page__description {
+  color: #73858a;
+  font-size: 14px;
+}
+
+.detail-retour {
+  display: inline-block;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.detail-retour:hover {
+  color: #115e59;
+}
+
+.detail-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 28px;
+  margin-bottom: 22px;
+  background: #15353c;
+  border-radius: 14px;
+  color: white;
+}
+
+.detail-resume__label {
+  color: #9bc8c2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.detail-resume h2 {
+  max-width: 700px;
+  margin: 12px 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.detail-resume__date {
+  color: #c0d0d0;
+  font-size: 12px;
+}
+
+.detail-priorite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+  padding: 17px;
+  border-radius: 11px;
+}
+
+.detail-priorite > span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.detail-priorite strong {
+  font-size: 14px;
+}
+
+.detail-priorite--haute {
+  background: #632f35;
+  color: #ffd3d3;
+}
+
+.detail-priorite--moyenne {
+  background: #66532e;
+  color: #ffebbb;
+}
+
+.detail-priorite--basse {
+  background: #24544b;
+  color: #c2f4dd;
+}
+
+.detail-section {
+  padding: 25px 28px;
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid #e3ebe8;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(25, 50, 56, 0.025);
+}
+
+.detail-section__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.detail-section__surtitre {
+  color: #0f766e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.detail-section__entete h2 {
+  margin: 7px 0 0;
+  color: #193238;
+  font-size: 19px;
+}
+
+.detail-section__entete p {
+  margin: 7px 0 0;
+  color: #879598;
+  font-size: 12px;
+}
+
+.detail-statut {
+  padding: 8px 13px;
+  background: #e6f4ef;
+  border-radius: 20px;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.detail-statut--ferme,
+.detail-statut--resolu {
+  background: #e2f3e8;
+  color: #287548;
+}
+
+.detail-statut--en_cours {
+  background: #e5effb;
+  color: #3568a1;
+}
+
+.detail-statut--assigne {
+  background: #f1eafa;
+  color: #7953a1;
+}
+
+.detail-parcours {
+  padding: 12px 0;
+  overflow-x: auto;
+}
+
+.detail-informations {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.detail-information {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 19px;
+  background: #f7faf9;
+  border: 1px solid #edf2f0;
+  border-radius: 10px;
+}
+
+.detail-information > span {
+  color: #829295;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.detail-information strong {
+  color: #193238;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.detail-information small {
+  color: #89999b;
+  font-size: 11px;
+}
+
+.detail-actions__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.detail-action {
+  padding: 11px 16px;
+  background: #f7faf9;
+  border: 1px solid #dce7e3;
+  border-radius: 8px;
+  color: #476064;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.detail-action:hover:not(:disabled) {
+  background: #e6f4ef;
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+.detail-action--actif {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: white;
+  opacity: 1;
+  cursor: default;
+}
+
+.detail-action--actif:hover {
+  background: #0f766e;
+  color: white;
+}
+
+.detail-action:disabled:not(.detail-action--actif) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 750px) {
+  .page--detail-incident .page__principal {
+    padding: 25px 18px;
+  }
+
+  .detail-resume {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detail-informations {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-section {
+    padding: 20px;
+  }
+}

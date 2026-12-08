@@ -1,0 +1,115 @@
+
+.barre-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 82px;
+  padding: 0 48px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8eeeb;
+}
+
+.barre-navigation__marque {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.barre-navigation__icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  background: #e6f4ef;
+  border-radius: 11px;
+  color: #0f766e;
+  font-size: 27px;
+}
+
+.barre-navigation__identite {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.barre-navigation__identite strong {
+  color: #193238;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.barre-navigation__identite span {
+  color: #89999b;
+  font-size: 11px;
+}
+
+.barre-navigation__liens {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.barre-navigation__liens a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 15px;
+  border-radius: 8px;
+  color: #687c7e;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.barre-navigation__liens a:hover {
+  background: #f1f7f4;
+  color: #0f766e;
+}
+
+.barre-navigation__liens a.active:not(.barre-navigation__nouveau) {
+  background: #e6f4ef;
+  color: #0f766e;
+}
+
+.barre-navigation__liens a.barre-navigation__nouveau {
+  margin-left: 8px;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.barre-navigation__liens a.barre-navigation__nouveau:hover {
+  background: #115e59;
+}
+
+.barre-navigation__nouveau span {
+  font-size: 19px;
+  line-height: 12px;
+}
+
+@media (max-width: 700px) {
+  .barre-navigation {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+    gap: 17px;
+  }
+
+  .barre-navigation__liens {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .barre-navigation__liens a {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .barre-navigation__liens a.barre-navigation__nouveau {
+    margin-left: 0;
+  }
+}

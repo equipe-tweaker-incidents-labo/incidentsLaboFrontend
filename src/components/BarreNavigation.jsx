@@ -1,18 +1,37 @@
+
 import { NavLink } from 'react-router-dom';
+import './BarreNavigation.css';
 
 export default function BarreNavigation() {
   return (
     <header className="barre-navigation">
       <div className="barre-navigation__marque">
-        <span className="barre-navigation__logo" aria-hidden="true">🖥️</span>
-        <span>Suivi des incidents — Labos informatiques</span>
+        <div className="barre-navigation__icone">
+          <span>◈</span>
+        </div>
+
+        <div className="barre-navigation__identite">
+          <strong>Sentinelle</strong>
+          <span>Gestion des laboratoires</span>
+        </div>
       </div>
-      <nav>
+
+      <nav className="barre-navigation__liens">
         <NavLink to="/" end>
           Locaux
         </NavLink>
-        <NavLink to="/incidents">Incidents</NavLink>
-        <NavLink to="/incidents/nouveau">Signaler un incident</NavLink>
+
+        <NavLink to="/incidents">
+          Incidents
+        </NavLink>
+
+        <NavLink
+          to="/incidents/nouveau"
+          className="barre-navigation__nouveau"
+        >
+          <span>+</span>
+          Signaler un incident
+        </NavLink>
       </nav>
     </header>
   );
