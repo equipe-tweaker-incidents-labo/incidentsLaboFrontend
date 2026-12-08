@@ -5,6 +5,7 @@ import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
 import BarreNavigation from '../components/BarreNavigation';
 import ParcoursStatut from '../components/ParcoursStatut';
+import EnTetePage from '../components/EnTetePage'; 
 import './DetailIncident.css';
 
 const STATUTS = ['OUVERT', 'ASSIGNE', 'EN_COURS', 'RESOLU', 'FERME'];
