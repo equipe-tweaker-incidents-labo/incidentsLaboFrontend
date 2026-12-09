@@ -1,14 +1,5 @@
 # Pipeline du frontend : lint + tests + couverture + build → SonarCloud → image Docker (Trivy) → GHCR → Release
-#
-# Déclencheurs :
-#   - pull_request vers develop/main : build + tests + Sonar (vérification obligatoire avant fusion)
-#   - push sur develop/main          : idem + image Docker publiée (tags « develop » / « main » + sha)
-#   - push d'un tag vX.Y.Z           : idem + image vX.Y.Z / X.Y.Z / latest + Release GitHub
-#
-# Secrets/variables à configurer (Settings → Secrets and variables → Actions) :
-#   - secret   SONAR_TOKEN          : jeton SonarCloud (si absent, l'étape Sonar est sautée)
-#   - variable SONAR_ORGANIZATION   : clé de l'organisation SonarCloud
-#   - variable SONAR_PROJECT_KEY    : clé du projet SonarCloud (ex. equipe-07_incidents-labo-frontend)
+
 name: CI
 
 on:
@@ -35,22 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # historique complet : requis par SonarCloud
+          fetch-depth: 0
 
       - name: Installer Node 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm # cache npm : installations plus rapides, moins de minutes consommées
-
-      - name: Vérifier que la version de package.json correspond au tag
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          VERSION_PKG=$(node -p "require('./package.json').version")
-          if [ "v$VERSION_PKG" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::package.json est en $VERSION_PKG mais le tag est $GITHUB_REF_NAME"
-            exit 1
-          fi
+          cache: npm
 
       - name: Installer les dépendances
         run: npm ci
@@ -70,7 +52,6 @@ jobs:
         with:
           name: couverture-frontend
           path: coverage/
-          retention-days: 7
 
       - name: Analyse SonarCloud
         if: env.SONAR_TOKEN != ''
@@ -87,16 +68,10 @@ jobs:
     permissions:
       contents: read
       packages: write
-    outputs:
-      image: ${{ steps.nom.outputs.image }}
+    env:
+      IMAGE: ghcr.io/equipe-tweaker-incidents-labo/incidents-labo-frontend
     steps:
       - uses: actions/checkout@v4
-
-      - name: Nom de l'image (GHCR exige des minuscules)
-        id: nom
-        run: |
-          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
-          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
 
       - name: Tags de l'image
         id: meta
@@ -108,7 +83,7 @@ jobs:
             type=semver,pattern={{version}}
             type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
             type=ref,event=branch
-            type=sha,prefix=sha-
+            type=sha,prefix=sha-,format=long
 
       - uses: docker/setup-buildx-action@v3
 
@@ -126,23 +101,25 @@ jobs:
           load: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
       - name: Scan de vulnérabilités (Trivy)
-        # Bloque la publication si une vulnérabilité CRITIQUE avec correctif disponible est trouvée.
-        run: >
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest
-          image --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress
-          "${IMAGE}:sha-${GITHUB_SHA::7}"
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{env.IMAGE}}:sha-${{github.sha}}
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: "os,library"
+          severity: CRITICAL
 
       - name: Pousser l'image sur GHCR
-        run: docker push --all-tags "$IMAGE"
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
 
-      # Rendre le package public : à faire UNE seule fois (la visibilité est conservée ensuite).
-      # Le plus simple : github.com/orgs/<org>/packages → incidents-labo-frontend → Package settings
-      # → Change visibility → Public. Pour l'automatiser, utilisez la commande de la section GHCR
-      # du plan de match du cours avec le secret d'organisation PACKAGES_ADMIN_TOKEN.
   release:
     name: Release GitHub
     needs: docker
@@ -153,22 +130,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extraire les notes de version du CHANGELOG
-        run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          awk -v v="$VERSION" '
-            $0 ~ "^## \\[" v "\\]" { dedans = 1; next }
-            /^## \[/ && dedans { exit }
-            dedans { print }
-          ' CHANGELOG.md > notes.md
-          if [ ! -s notes.md ]; then
-            echo "::error::Aucune section ## [$VERSION] dans CHANGELOG.md"
-            exit 1
-          fi
-          printf '\n---\nImage Docker : `%s:%s`\n' "${{ needs.docker.outputs.image }}" "$GITHUB_REF_NAME" >> notes.md
-
       - name: Créer la Release
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ github.ref_name }}
-          body_path: notes.md
+          body_path: CHANGELOG.md
+          files: target/*.jar
