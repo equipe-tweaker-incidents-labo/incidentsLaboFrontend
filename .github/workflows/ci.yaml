@@ -135,4 +135,3 @@ jobs:
         with:
           name: ${{ github.ref_name }}
           body_path: CHANGELOG.md
-          files: target/*.jar
