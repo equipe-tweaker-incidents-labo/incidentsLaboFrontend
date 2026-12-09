@@ -5,6 +5,10 @@
  * les couleurs, adaptez aussi la mise en page dans les composants.
  */
 :root {
+  --couleur-marque: #134e4a;
+  --couleur-marque-claire: #1b625d;
+  --couleur-sur-marque: #ccfbf1;
+  --couleur-accent: #99f6e4;
   --couleur-primaire: #2563eb;
   --couleur-primaire-fonce: #1d4ed8;
   --couleur-texte: #1e293b;
@@ -15,8 +19,10 @@
   --couleur-danger: #dc2626;
   --couleur-succes: #16a34a;
   --couleur-avertissement: #d97706;
+  --couleur-info: #1d4ed8;
   --rayon-bordure: 10px;
   --espacement: 1rem;
+  --largeur-barre: 12.5rem;
   --police-base: 'Segoe UI', system-ui, sans-serif;
 }
 
@@ -31,42 +37,95 @@ body {
   background-color: var(--couleur-fond);
 }
 
+h1 {
+  font-size: 1.65rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--couleur-primaire);
+  outline-offset: 2px;
+}
+
 .application {
   min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--largeur-barre) minmax(0, 1fr);
+}
+
+.barre-laterale {
+  position: sticky;
+  top: 0;
+  height: 100vh;
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.25rem 0.75rem;
+  background-color: var(--couleur-marque);
+  color: var(--couleur-sur-marque);
 }
 
-.barre-navigation {
+.barre-laterale__marque {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1.5rem;
-  background-color: var(--couleur-surface);
-  border-bottom: 1px solid var(--couleur-bordure);
-}
-
-.barre-navigation__marque {
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.barre-navigation nav {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.barre-navigation nav a {
+  gap: 0.6rem;
+  padding: 0 0.5rem;
+  color: inherit;
   text-decoration: none;
-  color: var(--couleur-texte-attenue);
+}
+
+.barre-laterale__nom {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.barre-laterale__slogan {
+  display: none;
+}
+
+.barre-laterale__liens {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.barre-laterale__lien {
+  position: relative;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: rgba(204, 251, 241, 0.8);
+  text-decoration: none;
+}
+
+.barre-laterale__lien:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.barre-laterale__lien--actif {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
   font-weight: 500;
 }
 
-.barre-navigation nav a.active,
-.barre-navigation nav a:hover {
-  color: var(--couleur-primaire);
+.barre-laterale__lien--actif::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--couleur-accent);
+}
+
+.barre-laterale :focus-visible {
+  outline-color: var(--couleur-accent);
 }
 
 .contenu-principal {
@@ -86,6 +145,10 @@ body {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 1rem;
+}
+
+.entete-page h1 {
+  margin: 0;
 }
 
 .liste-cartes {
@@ -169,6 +232,10 @@ body {
   font-size: 0.9rem;
 }
 
+.bouton:hover:not(:disabled) {
+  border-color: var(--couleur-primaire);
+}
+
 .bouton:disabled {
   opacity: 0.5;
   cursor: default;
@@ -184,6 +251,11 @@ body {
 
 .bouton--principal:hover {
   background-color: var(--couleur-primaire-fonce);
+  border-color: var(--couleur-primaire-fonce);
+}
+
+.lien-retour:hover {
+  color: var(--couleur-primaire);
 }
 
 .barre-filtres {
@@ -252,4 +324,35 @@ body {
 .etat-erreur {
   color: var(--couleur-danger);
   font-weight: 600;
+}
+
+/* ---------- Petits écrans : la barre passe en haut ---------- */
+
+@media (max-width: 800px) {
+  .application {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .barre-laterale {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .barre-laterale__slogan {
+    display: none;
+  }
+
+  .barre-laterale__liens {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .contenu-principal {
+    padding: 1.5rem 1rem;
+  }
 }

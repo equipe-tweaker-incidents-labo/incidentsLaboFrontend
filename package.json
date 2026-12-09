@@ -1,12 +1,14 @@
 {
   "name": "incidents-labo-frontend",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
+    "test": "node --test \"src/**/*.test.js\"",
+    "test:couverture": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-exclude=\"src/**/*.test.js\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"src/**/*.test.js\"",
     "preview": "vite preview"
   },
   "dependencies": {
