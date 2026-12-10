@@ -1,52 +1,126 @@
 /*
- * Variables de thème centralisées.
- * Personnalisez ces valeurs (couleurs, typographies, rayons) pour donner
- * une identité visuelle propre à votre équipe — ne modifiez pas uniquement
- * les couleurs, adaptez aussi la mise en page dans les composants.
+ * Thème Sentinelle : sombre, vert forêt, accents ocre (lichen).
+ * Toutes les couleurs passent par ces variables : les fichiers des pages
+ * n'utilisent plus de valeurs codées en dur.
  */
 :root {
-  --couleur-marque: #134e4a;
-  --couleur-marque-claire: #1b625d;
-  --couleur-sur-marque: #ccfbf1;
-  --couleur-accent: #99f6e4;
-  --couleur-primaire: #2563eb;
-  --couleur-primaire-fonce: #1d4ed8;
-  --couleur-texte: #1e293b;
-  --couleur-texte-attenue: #64748b;
-  --couleur-fond: #f8fafc;
-  --couleur-surface: #ffffff;
-  --couleur-bordure: #e2e8f0;
-  --couleur-danger: #dc2626;
-  --couleur-succes: #16a34a;
-  --couleur-avertissement: #d97706;
-  --couleur-info: #1d4ed8;
-  --rayon-bordure: 10px;
+  color-scheme: dark;
+
+  /* Fonds (du plus profond au plus clair) */
+  --fond: #0b130e;
+  --fond-releve: #0f1913;
+  --surface: #132119;
+  --surface-haute: #192b20;
+  --surface-survol: #1f3427;
+
+  /* Bordures */
+  --bordure: #213628;
+  --bordure-forte: #2e4a37;
+
+  /* Texte */
+  --texte: #e2ebe4;
+  --texte-attenue: #8fa596;
+  --texte-faible: #5f7567;
+
+  /* Marque : vert forêt */
+  --foret-profond: #12301f;
+  --foret: #2d6a45;
+  --foret-vif: #4f9a6a;
+  --foret-clair: #8fcfa2;
+  --foret-voile: rgba(79, 154, 106, 0.14);
+
+  /* Accent : ocre / lichen */
+  --ocre: #d0a54e;
+  --ocre-clair: #ecc97f;
+  --ocre-voile: rgba(208, 165, 78, 0.13);
+
+  /* États */
+  --danger: #e2735f;
+  --danger-voile: rgba(226, 115, 95, 0.14);
+  --succes: #79c48b;
+  --succes-voile: rgba(121, 196, 139, 0.13);
+  --avertissement: #dcae4f;
+  --avertissement-voile: rgba(220, 174, 79, 0.14);
+  --info: #86aecb;
+  --info-voile: rgba(134, 174, 203, 0.14);
+  --mauve: #b8a0d8;
+  --mauve-voile: rgba(184, 160, 216, 0.14);
+
+  /* Formes */
+  --rayon: 4px;
+  --rayon-grand: 6px;
+  --ombre: 0 10px 30px rgba(0, 0, 0, 0.35);
   --espacement: 1rem;
-  --largeur-barre: 12.5rem;
-  --police-base: 'Segoe UI', system-ui, sans-serif;
+  --largeur-barre: 15rem;
+
+  /* Typographie */
+  --police-base: 'Bahnschrift', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --police-mono: 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  background-color: var(--fond);
+}
+
 body {
   margin: 0;
   font-family: var(--police-base);
-  color: var(--couleur-texte);
-  background-color: var(--couleur-fond);
+  color: var(--texte);
+  background-color: var(--fond);
+  /* Trame de points discrète, comme un relevé topographique */
+  background-image: radial-gradient(rgba(143, 207, 162, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--texte);
 }
 
 h1 {
-  font-size: 1.65rem;
-  letter-spacing: -0.01em;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin: 0 0 0.5rem;
 }
 
+a {
+  color: var(--foret-clair);
+}
+
+::selection {
+  background: var(--ocre);
+  color: var(--fond);
+}
+
 :focus-visible {
-  outline: 3px solid var(--couleur-primaire);
+  outline: 2px solid var(--ocre);
   outline-offset: 2px;
 }
+
+/* Champs de formulaire génériques */
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: var(--texte);
+  background-color: var(--fond-releve);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+}
+
+select option {
+  background-color: var(--surface);
+  color: var(--texte);
+}
+
+/* ---------- Structure ---------- */
 
 .application {
   min-height: 100vh;
@@ -54,121 +128,170 @@ h1 {
   grid-template-columns: var(--largeur-barre) minmax(0, 1fr);
 }
 
+.contenu-principal {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem 4rem;
+}
+
+/* ---------- Barre latérale ---------- */
+
 .barre-laterale {
   position: sticky;
   top: 0;
   height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1.25rem 0.75rem;
-  background-color: var(--couleur-marque);
-  color: var(--couleur-sur-marque);
+  gap: 2rem;
+  padding: 1.5rem 1rem;
+  background:
+    linear-gradient(180deg, rgba(79, 154, 106, 0.08), transparent 40%),
+    var(--fond-releve);
+  border-right: 1px solid var(--bordure);
+  color: var(--texte-attenue);
 }
 
 .barre-laterale__marque {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0 0.5rem;
+  gap: 0.75rem;
+  padding: 0 0.25rem 1.5rem;
+  border-bottom: 1px dashed var(--bordure-forte);
   color: inherit;
   text-decoration: none;
 }
 
 .barre-laterale__nom {
   display: block;
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte);
 }
 
 .barre-laterale__slogan {
-  display: none;
+  display: block;
+  margin-top: 2px;
+  font-family: var(--police-mono);
+  font-size: 0.66rem;
+  color: var(--ocre);
+  letter-spacing: 0.02em;
 }
 
 .barre-laterale__liens {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  counter-reset: lien;
 }
 
 .barre-laterale__lien {
   position: relative;
-  padding: 0.4rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  color: rgba(204, 251, 241, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--rayon);
+  font-size: 0.92rem;
+  color: var(--texte-attenue);
   text-decoration: none;
+  counter-increment: lien;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.barre-laterale__lien::before {
+  content: counter(lien, decimal-leading-zero);
+  font-family: var(--police-mono);
+  font-size: 0.7rem;
+  color: var(--texte-faible);
 }
 
 .barre-laterale__lien:hover {
-  background-color: rgba(255, 255, 255, 0.07);
-  color: #ffffff;
+  background-color: var(--surface);
+  color: var(--texte);
 }
 
 .barre-laterale__lien--actif {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-weight: 500;
+  background-color: var(--foret-voile);
+  border-color: var(--bordure-forte);
+  color: var(--foret-clair);
+  font-weight: 600;
 }
 
 .barre-laterale__lien--actif::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.4rem;
-  bottom: 0.4rem;
-  width: 2px;
-  border-radius: 2px;
-  background-color: var(--couleur-accent);
+  color: var(--ocre);
 }
 
-.barre-laterale :focus-visible {
-  outline-color: var(--couleur-accent);
-}
-
-.contenu-principal {
-  flex: 1;
-  max-width: 960px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-}
-
-.sous-titre {
-  color: var(--couleur-texte-attenue);
-}
+/* ---------- En-têtes de page ---------- */
 
 .entete-page {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
 }
 
 .entete-page h1 {
   margin: 0;
 }
 
+.entete-page__surtitre {
+  margin: 0 0 0.5rem;
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ocre);
+}
+
+.entete-page__surtitre::before {
+  content: '// ';
+  color: var(--texte-faible);
+}
+
+.entete-page__description {
+  margin: 0.5rem 0 0;
+  max-width: 60ch;
+  color: var(--texte-attenue);
+  font-size: 0.95rem;
+}
+
+.entete-page__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sous-titre {
+  color: var(--texte-attenue);
+}
+
+/* ---------- Cartes génériques (postes, incidents) ---------- */
+
 .liste-cartes {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: var(--espacement);
 }
 
 .carte {
-  background-color: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon-bordure);
-  padding: 1rem;
-  transition: box-shadow 0.15s ease;
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-left: 3px solid var(--foret);
+  border-radius: var(--rayon);
+  padding: 1.1rem 1.1rem 1rem;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .carte:hover {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  background-color: var(--surface-haute);
+  border-left-color: var(--ocre);
+  transform: translateX(2px);
 }
 
 .carte a {
@@ -178,62 +301,110 @@ h1 {
 }
 
 .carte h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1.1rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.02rem;
+  font-weight: 600;
 }
 
+/* ---------- Badges ---------- */
+
 .badge {
-  display: inline-block;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  background-color: var(--couleur-bordure);
-  color: var(--couleur-texte);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: var(--rayon);
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background-color: var(--surface-haute);
+  color: var(--texte-attenue);
+}
+
+.badge__point {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
 }
 
 .badge--succes {
-  background-color: #dcfce7;
-  color: var(--couleur-succes);
+  background-color: var(--succes-voile);
+  color: var(--succes);
 }
 
-.badge--danger {
-  background-color: #fee2e2;
-  color: var(--couleur-danger);
-}
-
+.badge--danger,
 .badge--priorite-haute {
-  background-color: #fee2e2;
-  color: var(--couleur-danger);
+  background-color: var(--danger-voile);
+  color: var(--danger);
 }
 
 .badge--priorite-moyenne {
-  background-color: #fef3c7;
-  color: var(--couleur-avertissement);
+  background-color: var(--avertissement-voile);
+  color: var(--avertissement);
 }
 
 .badge--priorite-basse {
-  background-color: #dbeafe;
-  color: var(--couleur-primaire-fonce);
+  background-color: var(--info-voile);
+  color: var(--info);
 }
+
+.badge--statut-ouvert {
+  background-color: var(--ocre-voile);
+  color: var(--ocre-clair);
+}
+
+.badge--statut-assigne {
+  background-color: var(--mauve-voile);
+  color: var(--mauve);
+}
+
+.badge--statut-en_cours {
+  background-color: var(--info-voile);
+  color: var(--info);
+}
+
+.badge--statut-resolu,
+.badge--statut-ferme {
+  background-color: var(--succes-voile);
+  color: var(--succes);
+}
+
+/* ---------- Boutons et liens ---------- */
 
 .lien-retour {
   display: inline-block;
   margin-bottom: 1rem;
-  color: var(--couleur-texte-attenue);
+  font-family: var(--police-mono);
+  font-size: 0.8rem;
+  color: var(--texte-attenue);
   text-decoration: none;
 }
 
+.lien-retour:hover {
+  color: var(--ocre);
+}
+
 .bouton {
-  border: 1px solid var(--couleur-bordure);
-  background-color: var(--couleur-surface);
-  border-radius: var(--rayon-bordure);
-  padding: 0.5rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--bordure-forte);
+  background-color: var(--surface);
+  color: var(--texte);
+  border-radius: var(--rayon);
+  padding: 0.55rem 0.95rem;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  text-decoration: none;
 }
 
 .bouton:hover:not(:disabled) {
-  border-color: var(--couleur-primaire);
+  border-color: var(--ocre);
+  color: var(--ocre-clair);
 }
 
 .bouton:disabled {
@@ -242,35 +413,50 @@ h1 {
 }
 
 .bouton--principal {
-  background-color: var(--couleur-primaire);
-  border-color: var(--couleur-primaire);
-  color: #ffffff;
-  text-decoration: none;
+  background-color: var(--foret);
+  border-color: var(--foret-vif);
+  color: #f2f8f3;
   font-weight: 600;
 }
 
-.bouton--principal:hover {
-  background-color: var(--couleur-primaire-fonce);
-  border-color: var(--couleur-primaire-fonce);
+.bouton--principal:hover:not(:disabled) {
+  background-color: var(--foret-vif);
+  color: #ffffff;
 }
 
-.lien-retour:hover {
-  color: var(--couleur-primaire);
-}
+/* ---------- Filtres ---------- */
 
 .barre-filtres {
   display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.5rem;
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
 }
 
 .barre-filtres label {
   display: flex;
   flex-direction: column;
-  font-size: 0.85rem;
-  color: var(--couleur-texte-attenue);
-  gap: 0.25rem;
+  gap: 0.35rem;
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
 }
+
+.barre-filtres select {
+  min-width: 11rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.88rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ---------- Anciens formulaires / fiches ---------- */
 
 .formulaire {
   display: flex;
@@ -290,9 +476,6 @@ h1 {
 .formulaire select,
 .formulaire textarea {
   padding: 0.5rem;
-  border-radius: var(--rayon-bordure);
-  border: 1px solid var(--couleur-bordure);
-  font-family: inherit;
 }
 
 .fiche-details {
@@ -303,7 +486,7 @@ h1 {
 }
 
 .fiche-details dt {
-  color: var(--couleur-texte-attenue);
+  color: var(--texte-attenue);
 }
 
 .fiche-details dd {
@@ -317,12 +500,142 @@ h1 {
   flex-wrap: wrap;
 }
 
+/* ---------- États d'affichage (chargement, erreur, vide) ---------- */
+
+.etat,
 .etat-info {
-  color: var(--couleur-texte-attenue);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--bordure-forte);
+  border-radius: var(--rayon);
+  font-family: var(--police-mono);
+  font-size: 0.82rem;
+  color: var(--texte-attenue);
 }
 
+.etat--erreur,
 .etat-erreur {
-  color: var(--couleur-danger);
+  border-style: solid;
+  border-color: var(--danger);
+  background-color: var(--danger-voile);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.etat__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--bordure-forte);
+  border-top-color: var(--ocre);
+  border-radius: 50%;
+  animation: rotation 0.8s linear infinite;
+}
+
+@keyframes rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.etat-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--bordure-forte);
+  border-radius: var(--rayon-grand);
+  text-align: center;
+  color: var(--texte-attenue);
+}
+
+.etat-vide strong {
+  color: var(--texte);
+}
+
+.etat-vide p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Parcours de statut (5 étapes) ---------- */
+
+.parcours {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 520px;
+}
+
+.parcours__etape {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+/* Trait reliant chaque étape à la précédente */
+.parcours__etape:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background-color: var(--bordure-forte);
+  z-index: 0;
+}
+
+.parcours__etape--franchie::before,
+.parcours__etape--courante::before {
+  background-color: var(--foret-vif) !important;
+}
+
+.parcours__numero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background-color: var(--fond-releve);
+  font-family: var(--police-mono);
+  font-size: 0.8rem;
+  color: var(--texte-faible);
+}
+
+.parcours__etape--franchie .parcours__numero {
+  border-color: var(--foret-vif);
+  background-color: var(--foret);
+  color: #f2f8f3;
+}
+
+.parcours__etape--courante .parcours__numero {
+  border-color: var(--ocre);
+  background-color: var(--ocre-voile);
+  color: var(--ocre-clair);
+  box-shadow: 0 0 0 4px var(--ocre-voile);
+}
+
+.parcours__libelle {
+  font-size: 0.78rem;
+  color: var(--texte-faible);
+}
+
+.parcours__etape--franchie .parcours__libelle {
+  color: var(--texte-attenue);
+}
+
+.parcours__etape--courante .parcours__libelle {
+  color: var(--ocre-clair);
   font-weight: 600;
 }
 
@@ -339,8 +652,15 @@ h1 {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1.5rem;
-    padding: 0.75rem 1rem;
+    gap: 0.75rem 1.5rem;
+    padding: 0.85rem 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--bordure);
+  }
+
+  .barre-laterale__marque {
+    padding: 0;
+    border-bottom: none;
   }
 
   .barre-laterale__slogan {
@@ -353,6 +673,6 @@ h1 {
   }
 
   .contenu-principal {
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 1rem 3rem;
   }
 }
