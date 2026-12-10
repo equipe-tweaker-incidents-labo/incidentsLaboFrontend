@@ -64,6 +64,13 @@ export default function ListeIncidents() {
       )}
 
       <ul className="liste-cartes">
+        <a
+            href={api.urlExportCsv()}
+            download="incidents.csv"
+            className="bouton bouton--secondaire"
+          >
+            Exporter CSV
+          </a>
         {incidentsFiltres.map((incident) => (
           <li key={incident.id} className="carte">
             <Link to={`/incidents/${incident.id}`}>
@@ -76,7 +83,7 @@ export default function ListeIncidents() {
               </p>
             </Link>
           </li>
-        ))}
+        ))}     
       </ul>
     </section>
   );
