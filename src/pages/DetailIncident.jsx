@@ -1,11 +1,12 @@
-
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
 import BarreNavigation from '../components/BarreNavigation';
 import ParcoursStatut from '../components/ParcoursStatut';
-import EnTetePage from '../components/EnTetePage'; 
+import EnTetePage from '../components/EnTetePage';
+import Chronologie from '../components/Chronologie';
+import FilCommentaires from '../components/FilCommentaires';
 import './DetailIncident.css';
 
 const STATUTS = ['OUVERT', 'ASSIGNE', 'EN_COURS', 'RESOLU', 'FERME'];
@@ -18,7 +19,36 @@ export default function DetailIncident() {
   const [erreur, setErreur] = useState(null);
   const [enCours, setEnCours] = useState(false);
 
+  const [historique, setHistorique] = useState([]);
+  const [chargementHistorique, setChargementHistorique] = useState(true);
+  const [erreurHistorique, setErreurHistorique] = useState(null);
+
+  const [commentaires, setCommentaires] = useState([]);
+  const [chargementCommentaires, setChargementCommentaires] = useState(true);
+  const [erreurCommentaires, setErreurCommentaires] = useState(null);
+
+  const chargerHistorique = useCallback(() => {
+    setChargementHistorique(true);
+    setErreurHistorique(null);
+    return api
+      .historiqueIncident(id)
+      .then((donnees) => setHistorique(Array.isArray(donnees) ? donnees : []))
+      .catch((e) => setErreurHistorique(e.message))
+      .finally(() => setChargementHistorique(false));
+  }, [id]);
+
+  const chargerCommentaires = useCallback(() => {
+    setChargementCommentaires(true);
+    setErreurCommentaires(null);
+    return api
+      .listerCommentaires(id)
+      .then((donnees) => setCommentaires(Array.isArray(donnees) ? donnees : []))
+      .catch((e) => setErreurCommentaires(e.message))
+      .finally(() => setChargementCommentaires(false));
+  }, [id]);
+
   const charger = useCallback(() => {
+    setErreur(null);
     api
       .trouverIncident(id)
       .then((incidentCharge) => {
@@ -27,7 +57,10 @@ export default function DetailIncident() {
       })
       .then(setPoste)
       .catch((e) => setErreur(e.message));
-  }, [id]);
+
+    chargerHistorique();
+    chargerCommentaires();
+  }, [id, chargerHistorique, chargerCommentaires]);
 
   useEffect(() => {
     charger();
@@ -40,11 +73,17 @@ export default function DetailIncident() {
     try {
       const miseAJour = await api.changerStatutIncident(id, nouveauStatut);
       setIncident(miseAJour);
+      await chargerHistorique();
     } catch (e) {
       setErreur(e.message);
     } finally {
       setEnCours(false);
     }
+  }
+
+  async function handleAjouterCommentaire(donnees) {
+    const nouveauCommentaire = await api.ajouterCommentaire(id, donnees);
+    setCommentaires((prev) => [...prev, nouveauCommentaire]);
   }
 
   const prioriteClasse = incident
@@ -165,6 +204,19 @@ export default function DetailIncident() {
               ))}
             </div>
           </section>
+
+          <Chronologie
+            historique={historique}
+            chargement={chargementHistorique}
+            erreur={erreurHistorique}
+          />
+
+          <FilCommentaires
+            commentaires={commentaires}
+            onAjouterCommentaire={handleAjouterCommentaire}
+            chargement={chargementCommentaires}
+            erreur={erreurCommentaires}
+          />
         </main>
       </div>
     </div>

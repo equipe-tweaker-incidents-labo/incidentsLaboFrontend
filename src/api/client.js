@@ -43,4 +43,16 @@ export const api = {
     appel(`/incidents/${id}/statut`, { method: 'PATCH', body: JSON.stringify({ statut }) }),
   assignerTechnicien: (id, technicien) =>
     appel(`/incidents/${id}/assigner`, { method: 'PATCH', body: JSON.stringify({ technicien }) }),
+  // Historique & commentaires
+  historiqueIncident: (id) => 
+    appel(`/incidents/${id}/historique`),
+  listerCommentaires: (id) => 
+    appel(`/incidents/${id}/commentaires`),
+  ajouterCommentaire: (id, donnees) =>
+    appel(`/incidents/${id}/commentaires`, {
+      method: 'POST',
+      body: JSON.stringify(donnees),
+    }),
+
+  urlExportCsv: () => `${BASE_URL}/incidents/export`,
 };
