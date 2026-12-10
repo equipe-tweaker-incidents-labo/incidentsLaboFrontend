@@ -1,129 +1,133 @@
-
-.page--liste-locaux {
-  min-height: 100vh;
-  background: #f4f7f6;
-  color: #193238;
-}
-
 .page--liste-locaux .page__principal {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 42px 48px;
+  padding: 0;
 }
 
-.page--liste-locaux .entete-page {
-  margin-bottom: 30px;
-}
-
-.page--liste-locaux .entete-page h1 {
-  color: #193238;
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -1px;
-}
-
-.page--liste-locaux .entete-page__description {
-  color: #73858a;
-  font-size: 15px;
-}
-
+/* Bandeau résumé : grand chiffre à gauche, motif de sapins à droite */
 .locaux-resume {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 25px 30px;
-  margin-bottom: 38px;
-  background: #15353c;
-  border-radius: 14px;
-  color: white;
+  padding: 1.75rem 2rem;
+  margin-bottom: 2.5rem;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 12px),
+    linear-gradient(120deg, var(--foret-profond), var(--surface) 70%);
+  border: 1px solid var(--bordure-forte);
+  border-left: 4px solid var(--ocre);
+  border-radius: var(--rayon-grand);
 }
 
 .locaux-resume > div:first-child {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 0.35rem;
 }
 
 .locaux-resume__label {
-  color: #9bc8c2;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  font-family: var(--police-mono);
+  color: var(--ocre);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
 }
 
 .locaux-resume strong {
-  font-size: 38px;
-  line-height: 1.1;
+  font-family: var(--police-mono);
+  font-size: 3.2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--texte);
 }
 
 .locaux-resume__description {
-  color: #c0d0d0;
-  font-size: 13px;
+  color: var(--texte-attenue);
+  font-size: 0.85rem;
 }
 
 .locaux-resume__icone {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 65px;
-  height: 65px;
-  background: #24534f;
-  border-radius: 14px;
-  color: #a7e2d6;
-  font-size: 38px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--bordure-forte);
+  border-radius: 50%;
+  background: var(--foret-voile);
+  color: var(--foret-clair);
+  font-size: 2rem;
 }
 
 .locaux-section-entete {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 20px;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--bordure);
 }
 
 .locaux-section-entete h2 {
-  margin: 0 0 6px;
-  color: #193238;
-  font-size: 21px;
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
 .locaux-section-entete p {
   margin: 0;
-  color: #819095;
-  font-size: 14px;
+  color: var(--texte-attenue);
+  font-size: 0.88rem;
 }
 
 .locaux-compteur {
-  padding: 7px 13px;
-  background: #e0f2ed;
-  border-radius: 20px;
-  color: #0f766e;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  font-family: var(--police-mono);
+  color: var(--foret-clair);
+  font-size: 0.75rem;
 }
 
+/* Grille des locaux : cartes « fiche de terrain » */
 .locaux-grille {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
 }
 
 .local-carte {
+  position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 205px;
-  padding: 23px;
-  background: white;
-  border: 1px solid #e5ecea;
-  border-radius: 13px;
+  min-height: 190px;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
   color: inherit;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Coin replié en haut à droite */
+.local-carte::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-width: 0 18px 18px 0;
+  border-style: solid;
+  border-color: var(--fond) var(--fond) var(--bordure-forte) var(--bordure-forte);
+  transition: border-color 0.2s;
 }
 
 .local-carte:hover {
-  transform: translateY(-4px);
-  border-color: #8bc8ba;
-  box-shadow: 0 12px 28px rgba(25, 50, 56, 0.08);
+  background: var(--surface-haute);
+  border-color: var(--foret-vif);
+}
+
+.local-carte:hover::after {
+  border-color: var(--fond) var(--fond) var(--ocre) var(--ocre);
 }
 
 .local-carte__haut {
@@ -133,62 +137,71 @@
 }
 
 .local-carte__icone {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  background: #e6f4ef;
-  border-radius: 11px;
-  color: #0f766e;
-  font-size: 30px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  color: var(--foret-clair);
+  font-size: 1.3rem;
 }
 
 .local-carte__numero {
-  color: #93a2a5;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  margin-right: 1.25rem;
+  font-family: var(--police-mono);
+  color: var(--texte-faible);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
 }
 
 .local-carte__contenu {
   flex: 1;
-  padding: 21px 0;
+  padding: 1.1rem 0;
 }
 
 .local-carte__contenu h3 {
-  margin: 0 0 7px;
-  color: #193238;
-  font-size: 18px;
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 600;
 }
 
 .local-carte__contenu p {
   margin: 0;
-  color: #879598;
-  font-size: 13px;
+  color: var(--texte-attenue);
+  font-size: 0.85rem;
 }
 
 .local-carte__bas {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 15px;
-  border-top: 1px solid #edf1f0;
-  color: #0f766e;
-  font-size: 12px;
-  font-weight: 700;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--bordure-forte);
+  font-family: var(--police-mono);
+  color: var(--texte-attenue);
+  font-size: 0.74rem;
+}
+
+.local-carte:hover .local-carte__bas {
+  color: var(--ocre-clair);
 }
 
 .local-carte__fleche {
-  font-size: 19px;
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+
+.local-carte:hover .local-carte__fleche {
+  transform: translate(2px, -2px);
 }
 
 @media (max-width: 700px) {
-  .page--liste-locaux .page__principal {
-    padding: 25px 18px;
-  }
-
   .locaux-grille {
     grid-template-columns: 1fr;
+  }
+
+  .locaux-resume {
+    padding: 1.25rem;
   }
 }

@@ -5,7 +5,7 @@ async function traiterReponse(reponse) {
     let message = `Erreur ${reponse.status}`;
     try {
       const corps = await reponse.json();
-      message = corps.message || message;
+      message = corps.message || corps.erreur ||message;
     } catch {
       // Le corps n'était pas du JSON, on garde le message par défaut.
     }
@@ -40,7 +40,7 @@ export const api = {
   creerIncident: (donnees) =>
     appel('/incidents', { method: 'POST', body: JSON.stringify(donnees) }),
   changerStatutIncident: (id, statut) =>
-    appel(`/incidents/${id}/statut`, { method: 'PATCH', body: JSON.stringify({ statut }) }),
+    appel(`/incidents/${id}/statut`, { method: 'PATCH', body: JSON.stringify({ nouveauStatut: statut }) }),
   assignerTechnicien: (id, technicien) =>
     appel(`/incidents/${id}/assigner`, { method: 'PATCH', body: JSON.stringify({ technicien }) }),
   // Historique & commentaires
