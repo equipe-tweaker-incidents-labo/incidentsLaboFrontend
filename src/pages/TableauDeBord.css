@@ -1,0 +1,168 @@
+/* Partagé par TableauDeBord.jsx et DetailLocal.jsx */
+
+.indicateurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--espacement);
+  margin-bottom: 1.5rem;
+}
+
+.tableau-bord__grille {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--espacement);
+  align-items: start;
+  margin-bottom: var(--espacement);
+}
+
+.tableau-bord__colonne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacement);
+}
+
+.panneau {
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
+  padding: 1.25rem 1.4rem;
+}
+
+.panneau h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Barres de répartition */
+
+.repartition {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.repartition__ligne {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.repartition__piste {
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--fond-releve);
+  border: 1px solid var(--bordure);
+  overflow: hidden;
+}
+
+.repartition__barre {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--foret-vif);
+}
+
+.repartition__barre--danger {
+  background-color: var(--danger);
+}
+
+.repartition__barre--avertissement {
+  background-color: var(--avertissement);
+}
+
+.repartition__barre--info {
+  background-color: var(--info);
+}
+
+.repartition__nombre {
+  text-align: right;
+  font-family: var(--police-mono);
+  font-weight: 600;
+}
+
+/* Liste d'incidents */
+
+.recents {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recents li + li {
+  border-top: 1px solid var(--bordure);
+}
+
+.recents__lien {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.recents__lien:hover .recents__description {
+  color: var(--foret-clair);
+}
+
+.recents__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--texte-attenue);
+}
+
+/* Tableau */
+
+.tableau-defilement {
+  overflow-x: auto;
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tableau th {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-family: var(--police-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+  border-bottom: 1px solid var(--bordure-forte);
+}
+
+.tableau td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.tableau tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tableau tbody tr:hover {
+  background-color: var(--surface-survol);
+}
+
+.tableau .tableau__num {
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--police-mono);
+}
+
+@media (max-width: 900px) {
+  .tableau-bord__grille {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -18,8 +18,9 @@ export default function BarreLaterale() {
       </Link>
 
       <nav aria-label="Navigation principale" className="barre-laterale__liens">
-        <NavLink to="/" end className={classeLien}>Locaux</NavLink>
+        <NavLink to="/" end className={classeLien}>Tableau de bord</NavLink>
         <NavLink to="/incidents" end className={classeLien}>Incidents</NavLink>
+        <NavLink to="/locaux" className={classeLien}>Locaux</NavLink>
         <NavLink to="/incidents/nouveau" className={classeLien}>Signaler un incident</NavLink>
       </nav>
     </aside>
