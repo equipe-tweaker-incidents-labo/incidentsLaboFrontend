@@ -58,6 +58,4 @@ export const api = {
 
   statistiquesLocaux: () => appel('/statistiques/locaux'),
   statistiquesLocal: (id) => appel(`/statistiques/locaux/${id}`),
-
-  urlExportCsv: () => `${BASE_URL}/incidents/export`,
 };
