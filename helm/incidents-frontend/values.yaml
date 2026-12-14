@@ -1,0 +1,14 @@
+image:
+  repository: ghcr.io/equipe-tweaker-incidents-labo/incidents-labo-frontend
+  tag: "1.1.0"
+replicaCount: 1
+service:
+  type: ClusterIP
+  port: 5173
+  targetPort: 8080
+backend: 
+  serviceName: incidents-backend-service
+  servicePort: 8080
+ingress:
+  className: nginx
+  host: incidents-equipe07.eastus2.cloudapp.azure.com
