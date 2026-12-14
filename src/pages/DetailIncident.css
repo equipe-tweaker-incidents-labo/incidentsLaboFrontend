@@ -1,270 +1,463 @@
-
-.page--detail-incident {
-  min-height: 100vh;
-  background: #f4f7f6;
-  color: #193238;
-}
-
 .page--detail-incident .page__principal {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 35px 48px 50px;
-}
-
-.page--detail-incident .entete-page {
-  margin: 20px 0 27px;
-}
-
-.page--detail-incident .entete-page h1 {
-  color: #193238;
-  font-size: 32px;
-  letter-spacing: -1px;
-}
-
-.page--detail-incident .entete-page__description {
-  color: #73858a;
-  font-size: 14px;
+  padding: 0;
 }
 
 .detail-retour {
   display: inline-block;
-  color: #0f766e;
-  font-size: 13px;
-  font-weight: 700;
+  margin-bottom: 0.75rem;
+  font-family: var(--police-mono);
+  color: var(--texte-attenue);
+  font-size: 0.8rem;
   text-decoration: none;
 }
 
 .detail-retour:hover {
-  color: #115e59;
+  color: var(--ocre);
 }
+
+/* ---------- Résumé : la description en grand, la priorité en jauge ---------- */
 
 .detail-resume {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 25px;
-  padding: 28px;
-  margin-bottom: 22px;
-  background: #15353c;
-  border-radius: 14px;
-  color: white;
+  gap: 1.5rem;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.25rem;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 12px),
+    linear-gradient(120deg, var(--foret-profond), var(--surface) 75%);
+  border: 1px solid var(--bordure-forte);
+  border-left: 4px solid var(--ocre);
+  border-radius: var(--rayon-grand);
 }
 
 .detail-resume__label {
-  color: #9bc8c2;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
+  font-family: var(--police-mono);
+  color: var(--ocre);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
 }
 
 .detail-resume h2 {
   max-width: 700px;
-  margin: 12px 0;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.5;
+  margin: 0.75rem 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
 .detail-resume__date {
-  color: #c0d0d0;
-  font-size: 12px;
+  font-family: var(--police-mono);
+  color: var(--texte-attenue);
+  font-size: 0.75rem;
 }
 
 .detail-priorite {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  min-width: 110px;
-  padding: 17px;
-  border-radius: 11px;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 120px;
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--rayon);
 }
 
 .detail-priorite > span {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  font-family: var(--police-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
 }
 
 .detail-priorite strong {
-  font-size: 14px;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
 }
 
 .detail-priorite--haute {
-  background: #632f35;
-  color: #ffd3d3;
+  background: var(--danger-voile);
+  color: var(--danger);
 }
 
 .detail-priorite--moyenne {
-  background: #66532e;
-  color: #ffebbb;
+  background: var(--avertissement-voile);
+  color: var(--avertissement);
 }
 
 .detail-priorite--basse {
-  background: #24544b;
-  color: #c2f4dd;
+  background: var(--info-voile);
+  color: var(--info);
 }
 
+/* ---------- Sections ---------- */
+
 .detail-section {
-  padding: 25px 28px;
-  margin-bottom: 20px;
-  background: white;
-  border: 1px solid #e3ebe8;
-  border-radius: 13px;
-  box-shadow: 0 4px 15px rgba(25, 50, 56, 0.025);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
 }
 
 .detail-section__entete {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 23px;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--bordure-forte);
 }
 
 .detail-section__surtitre {
-  color: #0f766e;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
+  font-family: var(--police-mono);
+  color: var(--ocre);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+
+.detail-section__surtitre::before {
+  content: '// ';
+  color: var(--texte-faible);
 }
 
 .detail-section__entete h2 {
-  margin: 7px 0 0;
-  color: #193238;
-  font-size: 19px;
+  margin: 0.35rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
 .detail-section__entete p {
-  margin: 7px 0 0;
-  color: #879598;
-  font-size: 12px;
+  margin: 0.35rem 0 0;
+  color: var(--texte-attenue);
+  font-size: 0.82rem;
 }
 
 .detail-statut {
-  padding: 8px 13px;
-  background: #e6f4ef;
-  border-radius: 20px;
-  color: #0f766e;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.detail-statut--ferme,
-.detail-statut--resolu {
-  background: #e2f3e8;
-  color: #287548;
-}
-
-.detail-statut--en_cours {
-  background: #e5effb;
-  color: #3568a1;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: var(--rayon);
+  background: var(--ocre-voile);
+  color: var(--ocre-clair);
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
 }
 
 .detail-statut--assigne {
-  background: #f1eafa;
-  color: #7953a1;
+  background: var(--mauve-voile);
+  color: var(--mauve);
+}
+
+.detail-statut--en_cours {
+  background: var(--info-voile);
+  color: var(--info);
+}
+
+.detail-statut--resolu,
+.detail-statut--ferme {
+  background: var(--succes-voile);
+  color: var(--succes);
 }
 
 .detail-parcours {
-  padding: 12px 0;
+  padding: 0.5rem 0;
   overflow-x: auto;
 }
+
+/* ---------- Informations ---------- */
 
 .detail-informations {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  gap: 0;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
 }
 
 .detail-information {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 0.45rem;
   min-width: 0;
-  padding: 19px;
-  background: #f7faf9;
-  border: 1px solid #edf2f0;
-  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  background: var(--fond-releve);
+}
+
+.detail-information + .detail-information {
+  border-left: 1px solid var(--bordure);
 }
 
 .detail-information > span {
-  color: #829295;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.7px;
+  font-family: var(--police-mono);
+  color: var(--texte-faible);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
 }
 
 .detail-information strong {
-  color: #193238;
-  font-size: 16px;
+  font-size: 1rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .detail-information small {
-  color: #89999b;
-  font-size: 11px;
+  color: var(--texte-attenue);
+  font-size: 0.75rem;
 }
+
+/* ---------- Boutons d'action ---------- */
 
 .detail-actions__boutons {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 0.5rem;
 }
 
 .detail-action {
-  padding: 11px 16px;
-  background: #f7faf9;
-  border: 1px solid #dce7e3;
-  border-radius: 8px;
-  color: #476064;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 0.6rem 1rem;
+  background: var(--fond-releve);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  color: var(--texte-attenue);
+  font-family: var(--police-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .detail-action:hover:not(:disabled) {
-  background: #e6f4ef;
-  border-color: #0f766e;
-  color: #0f766e;
+  background: var(--foret-voile);
+  border-color: var(--foret-vif);
+  color: var(--foret-clair);
 }
 
-.detail-action--actif {
-  background: #0f766e;
-  border-color: #0f766e;
-  color: white;
+.detail-action--actif,
+.detail-action--actif:hover {
+  background: var(--foret);
+  border-color: var(--foret-vif);
+  color: #f2f8f3;
   opacity: 1;
   cursor: default;
 }
 
-.detail-action--actif:hover {
-  background: #0f766e;
-  color: white;
-}
-
 .detail-action:disabled:not(.detail-action--actif) {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
-@media (max-width: 750px) {
-  .page--detail-incident .page__principal {
-    padding: 25px 18px;
-  }
+/* ---------- États internes aux sections ---------- */
 
+.detail-etat,
+.detail-vide {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--bordure-forte);
+  border-radius: var(--rayon);
+  font-family: var(--police-mono);
+  font-size: 0.8rem;
+  color: var(--texte-attenue);
+}
+
+.detail-erreur {
+  margin: 0 0 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--rayon);
+  background: var(--danger-voile);
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+/* ---------- Chronologie : ligne verticale avec jalons ---------- */
+
+.chronologie-liste {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+}
+
+.chronologie-liste::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0.42rem;
+  width: 2px;
+  background: linear-gradient(var(--foret-vif), var(--bordure-forte));
+}
+
+.chronologie-item {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.5rem;
+  background: var(--fond-releve);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+.chronologie-item::before {
+  content: '';
+  position: absolute;
+  top: 0.95rem;
+  left: -1.45rem;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--foret-vif);
+  border-radius: 2px;
+  background: var(--fond);
+  transform: rotate(45deg);
+}
+
+.chronologie-item:last-child::before {
+  border-color: var(--ocre);
+  background: var(--ocre);
+}
+
+.chronologie-transition {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.chronologie-date {
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  color: var(--texte-faible);
+}
+
+/* ---------- Commentaires ---------- */
+
+.commentaires-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.commentaire-item {
+  padding: 0.9rem 1rem;
+  background: var(--fond-releve);
+  border: 1px solid var(--bordure);
+  border-left: 3px solid var(--foret-vif);
+  border-radius: var(--rayon);
+}
+
+.commentaire-entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.commentaire-entete strong {
+  font-size: 0.88rem;
+  color: var(--foret-clair);
+}
+
+.commentaire-date {
+  font-family: var(--police-mono);
+  font-size: 0.7rem;
+  color: var(--texte-faible);
+}
+
+.commentaire-texte {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--texte);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.commentaire-formulaire {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--bordure-forte);
+}
+
+.commentaire-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.commentaire-champ label {
+  font-family: var(--police-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+}
+
+.commentaire-champ input,
+.commentaire-champ textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.commentaire-champ textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.commentaire-champ input:focus,
+.commentaire-champ textarea:focus {
+  border-color: var(--ocre);
+  box-shadow: 0 0 0 3px var(--ocre-voile);
+}
+
+.commentaire-champ input::placeholder,
+.commentaire-champ textarea::placeholder {
+  color: var(--texte-faible);
+}
+
+.commentaire-formulaire .detail-action {
+  justify-self: start;
+  background: var(--foret);
+  border-color: var(--foret-vif);
+  color: #f2f8f3;
+}
+
+.commentaire-formulaire .detail-action:hover:not(:disabled) {
+  background: var(--foret-vif);
+  border-color: var(--ocre);
+  color: #ffffff;
+}
+
+@media (max-width: 750px) {
   .detail-resume {
-    align-items: flex-start;
     flex-direction: column;
+    padding: 1.25rem;
   }
 
   .detail-informations {
     grid-template-columns: 1fr;
   }
 
+  .detail-information + .detail-information {
+    border-left: none;
+    border-top: 1px solid var(--bordure);
+  }
+
   .detail-section {
-    padding: 20px;
+    padding: 1.1rem;
   }
 }

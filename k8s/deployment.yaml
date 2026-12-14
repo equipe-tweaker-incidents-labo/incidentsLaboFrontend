@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incidents-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: incidents-frontend
+  template:
+    metadata:
+      labels:
+        app: incidents-frontend
+    spec:
+      containers:
+        - name: incidents-frontend
+          image: ghcr.io/equipe-tweaker-incidents-labo/incidents-labo-frontend:1.1.0
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: nginx.conf
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: incidents-frontend-config
