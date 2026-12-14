@@ -58,8 +58,8 @@ export default function DetailIncident() {
       .then(setPoste)
       .catch((e) => setErreur(e.message));
 
-    chargerHistorique();
-    chargerCommentaires();
+    void chargerHistorique();
+    void chargerCommentaires();
   }, [id, chargerHistorique, chargerCommentaires]);
 
   useEffect(() => {
